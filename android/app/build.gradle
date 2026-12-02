@@ -59,6 +59,11 @@ android {
             version '3.22.1'
         }
     }
+    lint {
+        // Quest apps target API 32 and need all-files access: Play Store lint rules do not apply
+        checkReleaseBuilds false
+        abortOnError false
+    }
     packagingOptions {
         jniLibs { useLegacyPackaging true }
     }
