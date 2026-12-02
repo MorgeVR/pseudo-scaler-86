@@ -81,14 +81,20 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > $RUNNER_TEMP/ps86.keystore
-            echo "PS86_KEYSTORE=$RUNNER_TEMP/ps86.keystore" >> $GITHUB_ENV
+          else
+            # no key in the repository secrets: a throwaway one for this build
+            keytool -genkeypair -keystore $RUNNER_TEMP/ps86.keystore -alias ps86 -keyalg RSA -keysize 2048 \
+              -validity 10000 -storepass throwaway -keypass throwaway -dname "CN=Pseudo Scaler 86 (unsigned build)"
+            echo "PS86_KEYSTORE_PASSWORD=throwaway" >> $GITHUB_ENV
+            echo "PS86_KEY_ALIAS=ps86" >> $GITHUB_ENV
           fi
+          echo "PS86_KEYSTORE=$RUNNER_TEMP/ps86.keystore" >> $GITHUB_ENV
       - name: Build APK
         env:
-          PS86_KEYSTORE_PASSWORD: ${{ secrets.PS86_KEYSTORE_PASSWORD }}
-          PS86_KEY_ALIAS: ${{ secrets.PS86_KEY_ALIAS }}
-          PS86_KEY_PASSWORD: ${{ secrets.PS86_KEY_PASSWORD }}
-        run: gradle -p android assembleRelease --stacktrace
+          SECRET_PASSWORD: ${{ secrets.PS86_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$SECRET_PASSWORD" ]; then export PS86_KEYSTORE_PASSWORD="$SECRET_PASSWORD"; export PS86_KEY_ALIAS=ps86; fi
+          gradle -p android assembleRelease --stacktrace
       - name: Name it
         run: |
           V=$(sed -n 's/^project(PseudoScaler86 VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
