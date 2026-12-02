@@ -95,6 +95,9 @@ jobs:
         run: |
           if [ -n "$SECRET_PASSWORD" ]; then export PS86_KEYSTORE_PASSWORD="$SECRET_PASSWORD"; export PS86_KEY_ALIAS=ps86; fi
           gradle -p android assembleRelease --stacktrace
+      - name: Check the APK
+        run: |
+          unzip -l android/app/build/outputs/apk/release/app-release.apk | grep -E "lib/|AndroidManifest"
       - name: Name it
         run: |
           V=$(sed -n 's/^project(PseudoScaler86 VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
@@ -118,9 +121,12 @@ jobs:
       - name: Release notes
         run: |
           V=${GITHUB_REF_NAME#v}
+          V=${V%%-*}
           awk -v v="$V" '$0 ~ "^## " v {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md || true
           [ -s notes.md ] || echo "Pseudo Scaler 86 $V" > notes.md
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*
           body_path: notes.md
+          # v1.2.3-test1 style tags are test builds
+          prerelease: ${{ contains(github.ref_name, '-') }}
