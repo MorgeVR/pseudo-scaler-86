@@ -1,0 +1,117 @@
+# Builds Pseudo Scaler 86 for Windows (desktop + PC VR) and Meta Quest, runs
+# the tests, and on a version tag (v1.2.3) publishes a release with both.
+# No ROMs are involved anywhere: players supply their own.
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build engine and tests
+        run: |
+          cmake -S . -B build -G Ninja -DVP_BUILD_SDL=OFF
+          cmake --build build -j4
+      - name: Tests
+        run: ctest --test-dir build --output-on-failure
+
+  windows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: llvm-mingw (cross compiler for 64-bit Windows)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R mstorsjo/llvm-mingw --pattern 'llvm-mingw-*-ucrt-ubuntu-*-x86_64.tar.xz' -D /tmp
+          mkdir -p /opt/llvm-mingw
+          tar -xf /tmp/llvm-mingw-*.tar.xz -C /opt/llvm-mingw --strip-components=1
+          /opt/llvm-mingw/bin/x86_64-w64-mingw32-g++ --version
+      - name: Build
+        run: |
+          cmake -S . -B build-win -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-w64-x86_64.cmake -DMINGW_ROOT=/opt/llvm-mingw
+          cmake --build build-win -j4 --target ps86 ps86-headless ps86-vr
+      - name: Package
+        run: |
+          V=$(sed -n 's/^project(PseudoScaler86 VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          D=pseudo-scaler-86-$V-win64
+          mkdir -p $D
+          cp build-win/ps86.exe build-win/ps86-vr.exe build-win/ps86-headless.exe $D/
+          cp -r packaging/windows/* $D/
+          cp README.md $D/
+          cp docs/THIRD_PARTY.md $D/licenses/
+          (cd $D && ls -R)
+          zip -qr $D.zip $D
+          echo "WIN_ZIP=$D.zip" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: ${{ env.WIN_ZIP }}
+
+  quest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Android NDK and CMake
+        run: sdkmanager --install "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.PS86_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > $RUNNER_TEMP/ps86.keystore
+            echo "PS86_KEYSTORE=$RUNNER_TEMP/ps86.keystore" >> $GITHUB_ENV
+          fi
+      - name: Build APK
+        env:
+          PS86_KEYSTORE_PASSWORD: ${{ secrets.PS86_KEYSTORE_PASSWORD }}
+          PS86_KEY_ALIAS: ${{ secrets.PS86_KEY_ALIAS }}
+          PS86_KEY_PASSWORD: ${{ secrets.PS86_KEY_PASSWORD }}
+        run: gradle -p android assembleRelease --stacktrace
+      - name: Name it
+        run: |
+          V=$(sed -n 's/^project(PseudoScaler86 VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          cp android/app/build/outputs/apk/release/app-release.apk pseudo-scaler-86-$V-quest.apk
+          echo "QUEST_APK=pseudo-scaler-86-$V-quest.apk" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quest
+          path: ${{ env.QUEST_APK }}
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux-tests, windows, quest]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Release notes
+        run: |
+          V=${GITHUB_REF_NAME#v}
+          awk -v v="$V" '$0 ~ "^## " v {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md || true
+          [ -s notes.md ] || echo "Pseudo Scaler 86 $V" > notes.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body_path: notes.md

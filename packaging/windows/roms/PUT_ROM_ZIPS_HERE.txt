@@ -1,0 +1,29 @@
+Put MAME ROM zips here:
+  chasehq.zip     Chase H.Q. (World)
+  contcirc.zip    Continental Circus (World)
+  nightstr.zip    Night Striker (World)
+  topspeed.zip    Top Speed (World)
+  fullthrl.zip    Full Throttle (Japan) - also needs topspeed.zip
+  buggyboy.zip    Buggy Boy (3 screens)
+  buggyboyjr.zip  Buggy Boy Junior (1 screen)
+  tx1.zip         TX-1 (3 screens). From MAME 0.139 this set lacks two object
+                  chips (cars/trees look wrong): add tx1jc.zip or tx1jb.zip from a
+                  current MAME set next to it. Current MAME's tx1.zip (= old
+                  tx1a.zip, Atari/Namco/Taito licence) is complete on its own.
+  sci.zip         Special Criminal Investigation (World)
+  enforce.zip     Enforce (Japan)
+  aquajack.zip    Aqua Jack (World) - Taito 1990, not Namco's "Aqua Jet"
+  dblaxle.zip     Double Axle (US)
+  racingb.zip     Racing Beat (World)
+  wecleman.zip    WEC Le Mans 24 (v2.01 or v2.00; weclemana.zip also works)
+  hotchase.zip    Hot Chase (set 1)
+  polepos.zip     Pole Position (Japan) - MAME's poleposj set
+  polepos2a.zip   Pole Position II (Atari)
+  finallap.zip    Final Lap (Rev E)
+  finalap2.zip    Final Lap 2
+  finalap3.zip    Final Lap 3 (World, Rev C)
+  f1en.zip        F1 Exhaust Note (World, Rev A)
+  f1lap.zip       F1 Super Lap (World)
+  radm.zip        Rad Mobile (World)
+  radr.zip        Rad Rally (World) - also needs radm.zip
+  slipstrm.zip    Slip Stream (Brazil 950515)

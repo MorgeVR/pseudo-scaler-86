@@ -1,0 +1,19 @@
+build*/
+roms/
+*.zip
+*.apk
+ps86.ini
+ps86*.log
+ps86_*.png
+states/
+frames/
+!packaging/
+!packaging/**
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+*.keystore
+*.jks
