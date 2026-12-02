@@ -12,6 +12,7 @@
 // Memory maps, interrupts and sprite formats follow MAME's taito_z driver
 // (BSD-3, David Graves and contributors).
 #pragma once
+#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <memory>

@@ -1,3 +1,6 @@
+#include <vector>
+#include <memory>
+#include <cstdint>
 #include "machines/namco/namcos2_sound.h"
 
 #include <algorithm>

@@ -1,3 +1,4 @@
+#include <string>
 #include "video/image.h"
 
 #include <cstdio>

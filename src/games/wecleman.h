@@ -11,6 +11,7 @@
 //   sprites:    256 zoomed sprites from 4-bit graphics, z-sorted, with
 //               shadows (pen 10 halves what is under it)
 #pragma once
+#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <memory>

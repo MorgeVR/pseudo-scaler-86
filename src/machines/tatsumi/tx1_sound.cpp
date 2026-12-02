@@ -1,3 +1,6 @@
+#include <vector>
+#include <memory>
+#include <cstdint>
 #include "machines/tatsumi/tx1_sound.h"
 
 #include <algorithm>

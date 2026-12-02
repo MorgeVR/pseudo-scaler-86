@@ -1,3 +1,5 @@
+#include <vector>
+#include <cstdint>
 #include "machines/namco/polepos_sound.h"
 
 #include <algorithm>

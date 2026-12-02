@@ -1,3 +1,4 @@
+#include <cstdint>
 #include "machines/taitoz/tc0480scp.h"
 
 #include <algorithm>

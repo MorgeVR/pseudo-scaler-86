@@ -2,6 +2,7 @@
 // BSD-3-Clause), the Z8002 parts, adapted to Pseudo Scaler 86 by replacing
 // the device framework with mame_compat.h. Opcode files are MAME's.
 #pragma once
+#include <cstdint>
 #include "mame_compat.h"
 #include <vector>
 

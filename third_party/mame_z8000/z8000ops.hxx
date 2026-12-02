@@ -1,3 +1,4 @@
+#include <cstdint>
 // license:BSD-3-Clause
 // copyright-holders:Juergen Buchmueller,Ernesto Corvi
 /*****************************************************************************

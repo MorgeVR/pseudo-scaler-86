@@ -4,6 +4,7 @@
 #define MAME_CPU_M6805_M6805DEFS_H
 
 #pragma once
+#include <cstdint>
 
 #define SP_MASK m_params.m_sp_mask  // stack pointer mask
 #define SP_LOW  m_params.m_sp_floor // stack pointer low water mark

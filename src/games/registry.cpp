@@ -1,4 +1,7 @@
 // Pseudo Scaler 86 - the list of game modules.
+#include <vector>
+#include <string>
+#include <memory>
 #include "game.h"
 #include "games/buggyboy.h"
 #include "games/chasehq.h"

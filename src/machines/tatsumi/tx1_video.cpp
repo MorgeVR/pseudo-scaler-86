@@ -1,3 +1,5 @@
+#include <vector>
+#include <cstdint>
 #include "machines/tatsumi/tx1_video.h"
 
 #include <algorithm>

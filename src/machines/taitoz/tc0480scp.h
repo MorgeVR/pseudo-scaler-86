@@ -8,6 +8,7 @@
 // Drawn natively at the canvas scale: zoomed layers are sampled at output
 // resolution, so they stay smooth when the picture is rendered larger.
 #pragma once
+#include <vector>
 #include <cstdint>
 
 #include "core/gfx.h"

@@ -1,3 +1,6 @@
+#include <algorithm>
+#include <vector>
+#include <cstdint>
 #include "machines/tatsumi/bb_video.h"
 
 #include <cstring>

@@ -1,6 +1,8 @@
 // Pseudo Scaler 86 - sound board regression test.
 // A tiny Z80 program programs YM2610 FM channel 1 as a pure sine at 440 Hz;
 // the test runs the real TaitoSound board and measures the output pitch.
+#include <algorithm>
+#include <cstdint>
 #include <cmath>
 #include <cstdio>
 #include <vector>

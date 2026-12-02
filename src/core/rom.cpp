@@ -1,3 +1,8 @@
+#include <vector>
+#include <string>
+#include <cstdint>
+#include <cstdio>
+#include <utility>
 #include "core/rom.h"
 #include "core/log.h"
 

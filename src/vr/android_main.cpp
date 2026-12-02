@@ -4,6 +4,8 @@
 // app has "all files access"; until then in the app's own folder
 // (Android/data/com.morgevr.pseudoscaler86/files), which is also searched
 // for ROMs.
+#include <cstdint>
+#include <cstdio>
 #include <aaudio/AAudio.h>
 #include <android/log.h>
 #include <android_native_app_glue.h>

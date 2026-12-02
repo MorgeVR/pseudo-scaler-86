@@ -9,6 +9,7 @@
 
 
 // Addressing mode functions and tables
+#include <cstdint>
 #include "am1.hxx" // ReadAM
 #include "am2.hxx" // ReadAMAddress
 #include "am3.hxx" // WriteAM

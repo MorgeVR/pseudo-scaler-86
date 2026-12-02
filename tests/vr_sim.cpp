@@ -1,6 +1,8 @@
 // Drives the VR core without a headset: menus by key presses, the
 // controllers simulated, eye pictures saved as side-by-side PNGs.
 //   vr_sim <rom_dir> <out_dir> [game_id]
+#include <algorithm>
+#include <cstdint>
 #include <chrono>
 #include <cmath>
 #include <cstdio>

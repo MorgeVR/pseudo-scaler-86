@@ -1,3 +1,6 @@
+#include <vector>
+#include <memory>
+#include <cstdint>
 #include "machines/konami/wec_sound.h"
 
 #include <algorithm>

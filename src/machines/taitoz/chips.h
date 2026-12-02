@@ -2,6 +2,7 @@
 // TC0040IOC/TC0220IOC I/O controller, TC0140SYT sound communication.
 // Behaviour follows MAME (taitoic.c, taitoio.c, taitosnd.c).
 #pragma once
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <functional>

@@ -1,3 +1,5 @@
+#include <vector>
+#include <cstdint>
 #include "machines/konami/hotchase_sound.h"
 
 #include <algorithm>

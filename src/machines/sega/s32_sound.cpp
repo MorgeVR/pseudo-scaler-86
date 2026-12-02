@@ -1,3 +1,7 @@
+#include <functional>
+#include <vector>
+#include <memory>
+#include <cstdint>
 #include "machines/sega/s32_sound.h"
 
 #include <algorithm>

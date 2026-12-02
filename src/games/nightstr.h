@@ -7,6 +7,7 @@
 // a conversion that ends with IRQ 6 on CPU A), the I/O chip mapped as plain
 // ports, and different memory maps.
 #pragma once
+#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <memory>

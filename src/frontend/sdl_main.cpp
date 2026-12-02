@@ -20,6 +20,11 @@
 // Gamepad: left stick steer, RT accelerate, LT brake, A turbo, B gear,
 //          Back coin, Start start, D-pad up/down 3D depth, left/right HUD depth,
 //          LB / RB 3D pop-out, Guide (or Back + Start) settings menu.
+#include <functional>
+#include <vector>
+#include <cstdint>
+#include <cstdlib>
+#include <utility>
 #include <SDL.h>
 
 #include <algorithm>

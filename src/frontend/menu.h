@@ -6,6 +6,7 @@
 // into each eye like the on-screen messages, at the HUD's depth, so it can
 // be used with a headset on.
 #pragma once
+#include <utility>
 #include <algorithm>
 #include <cmath>
 #include <functional>

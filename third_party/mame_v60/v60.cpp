@@ -2,6 +2,9 @@
 // copyright-holders:Farfetch'd, R. Belmont
 // NEC V60 (MAME v60.cpp), trimmed for Pseudo Scaler 86: see v60.h.
 
+#include <cstring>
+#include <vector>
+#include <cstdint>
 #include "v60.h"
 
 #include <cmath>

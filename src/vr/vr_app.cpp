@@ -1,3 +1,11 @@
+#include <vector>
+#include <string>
+#include <memory>
+#include <cstdint>
+#include <cstdlib>
+#include <utility>
+#include <mutex>
+#include <thread>
 #include "vr/vr_app.h"
 
 #include <algorithm>

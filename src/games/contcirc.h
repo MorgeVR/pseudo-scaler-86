@@ -7,6 +7,7 @@
 // blue swapped, both CPUs on IRQ 6, CPU B always running, steering through
 // I/O ports 8/9 of CPU B, and a narrower visible area (224 lines).
 #pragma once
+#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <memory>

@@ -7,6 +7,7 @@
 // a sprite map held in RAM. Full Throttle is the Japanese version; its zip
 // needs the parent set (topspeed.zip) next to it for the shared ROMs.
 #pragma once
+#include <cstdint>
 #include <cstdio>
 #include <memory>
 #include <string>

@@ -4,6 +4,7 @@
 // Taito Z video hardware is reimplemented natively so it can be rendered at
 // higher resolution and per eye for stereo 3D.
 #pragma once
+#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <memory>

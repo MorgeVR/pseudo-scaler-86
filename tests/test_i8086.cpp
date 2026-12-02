@@ -1,6 +1,8 @@
 // Runs the 8086 core against the SingleStepTests 8088 suite (converted to a
 // compact text format by tools/sst_convert.py). Undefined flags are masked
 // using the suite's metadata. Usage: test_i8086 <tests.txt> [max_fail_print]
+#include <cstdint>
+#include <utility>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>

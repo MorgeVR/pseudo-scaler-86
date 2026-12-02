@@ -6,6 +6,7 @@
 // core with their own firmware. Video (background, road, zoomed sprites,
 // text) is drawn natively per eye. Follows MAME's polepos driver (BSD-3).
 #pragma once
+#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <memory>

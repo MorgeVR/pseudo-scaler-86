@@ -8,6 +8,7 @@
 // zoomed sprites, mixed with their priorities as on the board. Follows MAME's
 // namcos2 driver and namco video devices (BSD-3).
 #pragma once
+#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <memory>

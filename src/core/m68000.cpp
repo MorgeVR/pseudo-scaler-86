@@ -1,3 +1,6 @@
+#include <vector>
+#include <cstdint>
+#include <utility>
 #include "core/m68000.h"
 
 extern "C" {

@@ -1,3 +1,6 @@
+#include <vector>
+#include <memory>
+#include <cstdint>
 #include "machines/taitoz/taito_sound.h"
 
 #include <algorithm>

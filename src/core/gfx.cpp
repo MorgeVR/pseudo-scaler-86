@@ -1,3 +1,4 @@
+#include <cstdint>
 #include "core/gfx.h"
 
 namespace vp {

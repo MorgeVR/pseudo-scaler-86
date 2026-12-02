@@ -1,3 +1,7 @@
+#include <vector>
+#include <string>
+#include <memory>
+#include <cstdint>
 #include "games/wecleman.h"
 
 #include <algorithm>

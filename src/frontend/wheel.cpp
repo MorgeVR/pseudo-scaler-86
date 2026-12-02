@@ -1,3 +1,6 @@
+#include <string>
+#include <cstdint>
+#include <cstdlib>
 #include "frontend/wheel.h"
 
 #include <algorithm>

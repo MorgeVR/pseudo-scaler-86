@@ -1,3 +1,4 @@
+#include <cstdint>
 #include "machines/taitoz/tc0100scn.h"
 
 #include <algorithm>

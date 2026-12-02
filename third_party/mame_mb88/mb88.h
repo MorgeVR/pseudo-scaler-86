@@ -1,6 +1,7 @@
 // Fujitsu MB88xx 4-bit MCU (MB8843 / MB8844 / ...): MAME's mb88xx core
 // (Ernesto Corvi, BSD-3-Clause), adapted with std::function ports.
 #pragma once
+#include <cstdint>
 #include <algorithm>
 #include <cstring>
 #include <functional>

@@ -1,3 +1,7 @@
+#include <vector>
+#include <string>
+#include <memory>
+#include <cstdint>
 #include "games/hotchase.h"
 
 #include <algorithm>

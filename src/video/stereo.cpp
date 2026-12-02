@@ -1,3 +1,6 @@
+#include <algorithm>
+#include <string>
+#include <cstdint>
 #include "video/stereo.h"
 
 #include <cstdio>

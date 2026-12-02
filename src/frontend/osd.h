@@ -2,6 +2,7 @@
 // built-in 5x7 font so no font files are needed. In stereo modes the text is
 // drawn into both eyes with the HUD's parallax, so it sits at the HUD's depth.
 #pragma once
+#include <cstdint>
 #include <algorithm>
 #include <cctype>
 #include <cmath>

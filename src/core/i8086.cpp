@@ -1,4 +1,6 @@
 // Pseudo Scaler 86 - Intel 8086 CPU core (see i8086.h).
+#include <vector>
+#include <cstdint>
 #include "core/i8086.h"
 
 #include "core/state.h"

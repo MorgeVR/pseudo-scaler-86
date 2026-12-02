@@ -8,6 +8,7 @@
 // is not shown and its sound is muted). The picture is drawn with the
 // layered stereo renderer. Follows MAME's segas32 driver (BSD-3).
 #pragma once
+#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <memory>

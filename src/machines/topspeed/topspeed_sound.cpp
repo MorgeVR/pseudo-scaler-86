@@ -1,3 +1,6 @@
+#include <vector>
+#include <memory>
+#include <cstdint>
 #include "machines/topspeed/topspeed_sound.h"
 
 #include <algorithm>

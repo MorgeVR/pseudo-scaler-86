@@ -7,6 +7,7 @@
 // starts the math CPU once per frame through its TEST pin; the math CPU
 // stops itself again when it writes the road flags.
 #pragma once
+#include <cstdint>
 #include <cstdio>
 #include <memory>
 #include <string>

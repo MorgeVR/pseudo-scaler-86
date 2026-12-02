@@ -1,3 +1,5 @@
+#include <functional>
+#include <cstdint>
 #include "machines/topspeed/pc080sn.h"
 
 #include <algorithm>

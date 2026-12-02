@@ -1,3 +1,8 @@
+#include <array>
+#include <vector>
+#include <string>
+#include <memory>
+#include <cstdint>
 #include "games/segas32.h"
 
 #include <algorithm>

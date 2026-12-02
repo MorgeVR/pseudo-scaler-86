@@ -1,3 +1,5 @@
+#include <vector>
+#include <cstdint>
 #include "core/m6809.h"
 
 #include <cstring>

@@ -1,3 +1,6 @@
+#include <vector>
+#include <string>
+#include <cstdint>
 #include "vr/xr_runtime.h"
 
 #include <algorithm>

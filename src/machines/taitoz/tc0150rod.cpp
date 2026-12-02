@@ -1,3 +1,4 @@
+#include <cstdint>
 #include "machines/taitoz/tc0150rod.h"
 
 namespace vp::taitoz {

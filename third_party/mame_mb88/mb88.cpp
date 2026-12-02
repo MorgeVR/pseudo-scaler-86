@@ -1,5 +1,8 @@
 // Fujitsu MB88xx: MAME's mb88xx core (Ernesto Corvi, BSD-3-Clause) on
 // mame_compat.h; the serial timer runs off the instruction cycles.
+#include <algorithm>
+#include <cstring>
+#include <cstdint>
 #include "mb88.h"
 
 #define SERIAL_PRESCALE         6       /* guess */

@@ -1,3 +1,7 @@
+#include <functional>
+#include <vector>
+#include <cstdint>
+#include <utility>
 #include "machines/sega/s32_video.h"
 
 #include <algorithm>

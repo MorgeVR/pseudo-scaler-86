@@ -1,5 +1,8 @@
 // Zilog Z8002: MAME z8000 core (BSD-3-Clause, Juergen Buchmueller, Ernesto
 // Corvi), Z8002 parts, on mame_compat.h.
+#include <cstring>
+#include <vector>
+#include <cstdint>
 #include "z8002.h"
 #include "z8000cpu.h"
 

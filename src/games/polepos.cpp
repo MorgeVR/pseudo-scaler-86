@@ -1,3 +1,8 @@
+#include <vector>
+#include <string>
+#include <memory>
+#include <cstdint>
+#include <cstdio>
 #include "games/polepos.h"
 
 #include <algorithm>

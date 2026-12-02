@@ -7,6 +7,7 @@
 // copy for shadows, and a 6809E sound board with three K007232s. Follows
 // MAME's wecleman driver (Luca Elia, BSD-3).
 #pragma once
+#include <cstdint>
 #include <array>
 #include <cstdio>
 #include <memory>

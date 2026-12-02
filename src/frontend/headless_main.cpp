@@ -5,6 +5,7 @@
 //                   [--coin 300] [--start 360] [--accel 400-900] [--steer -0.5@500-600]
 //
 // Writes PNG frames and prints CPU / game state every second of game time.
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>

@@ -1,3 +1,4 @@
+#include <cstdint>
 #include "machines/taitoz/chips.h"
 
 namespace vp::taitoz {

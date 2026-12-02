@@ -10,6 +10,8 @@
 //
 // Keys: Esc / Tab menu, arrows + Enter in the menu, R recentre the screen.
 // OpenXR / OpenGL / windows.h first, then SDL
+#include <cstdint>
+#include <cstdlib>
 #include "vr/xr_runtime.h"
 
 #include <SDL.h>

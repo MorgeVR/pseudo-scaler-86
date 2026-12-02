@@ -1,3 +1,5 @@
+#include <vector>
+#include <cstdint>
 #include "machines/tatsumi/math_box.h"
 
 namespace vp::tatsumi {

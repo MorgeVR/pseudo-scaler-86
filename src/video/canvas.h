@@ -4,6 +4,7 @@
 // native bitmap row that is visible (arcade bitmaps often start the visible
 // area a few lines down).
 #pragma once
+#include <algorithm>
 #include <cstdint>
 #include <vector>
 

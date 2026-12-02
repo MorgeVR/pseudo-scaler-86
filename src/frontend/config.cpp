@@ -1,3 +1,4 @@
+#include <string>
 #include "frontend/config.h"
 
 #include <algorithm>

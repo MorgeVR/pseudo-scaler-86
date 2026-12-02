@@ -10,6 +10,7 @@
 // done in software when the wheel only has constant force); gamepads get
 // the rumble on their motors.
 #pragma once
+#include <cstdint>
 #include <SDL.h>
 
 #include <string>

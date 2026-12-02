@@ -6,6 +6,7 @@
 // (MAME's names changed over the years). MAME 0.139's tx1 set lacks two
 // object chips; those were dumped later and come with tx1jc / tx1jb.
 #pragma once
+#include <cstdint>
 #include <cstdio>
 #include <memory>
 #include <string>
