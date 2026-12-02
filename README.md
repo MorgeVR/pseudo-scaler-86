@@ -416,7 +416,8 @@ cmake --build build-win
 The VR versions are built by GitHub Actions (`.github/workflows/build.yml`):
 the Windows zip (with `ps86-vr.exe`) cross-compiled with llvm-mingw, and the
 Quest APK with Gradle, the Android NDK and the Khronos OpenXR loader. A
-`v*` tag publishes both as a release. To build the APK yourself: Android
+push to the `release` branch publishes both as a release named by the
+`RELEASE` file. To build the APK yourself: Android
 Studio or `gradle -p android assembleRelease` with NDK 27.2 installed.
 `vr_sim` (built with the tests) drives the VR core without a headset and
 saves the eye pictures, for checking menus and steering.

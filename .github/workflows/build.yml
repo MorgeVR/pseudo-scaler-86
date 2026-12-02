@@ -1,12 +1,13 @@
 # Builds Pseudo Scaler 86 for Windows (desktop + PC VR) and Meta Quest, runs
-# the tests, and on a version tag (v1.2.3) publishes a release with both.
+# the tests. A push to the "release" branch publishes a release named by the
+# RELEASE file (e.g. v0.15.0; a name with a dash, v0.15.0-test1, makes a
+# pre-release), with the Windows zip and the Quest APK.
 # No ROMs are involved anywhere: players supply their own.
 name: build
 
 on:
   push:
-    branches: [main]
-    tags: ['v*']
+    branches: [main, release]
   pull_request:
   workflow_dispatch:
 
@@ -109,7 +110,7 @@ jobs:
           path: ${{ env.QUEST_APK }}
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.ref == 'refs/heads/release'
     needs: [linux-tests, windows, quest]
     runs-on: ubuntu-24.04
     steps:
@@ -120,13 +121,18 @@ jobs:
           merge-multiple: true
       - name: Release notes
         run: |
-          V=${GITHUB_REF_NAME#v}
+          TAG=$(tr -d ' \r\n' < RELEASE)
+          echo "TAG=$TAG" >> $GITHUB_ENV
+          case "$TAG" in *-*) echo "PRE=true" >> $GITHUB_ENV;; *) echo "PRE=false" >> $GITHUB_ENV;; esac
+          V=${TAG#v}
           V=${V%%-*}
           awk -v v="$V" '$0 ~ "^## " v {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md || true
           [ -s notes.md ] || echo "Pseudo Scaler 86 $V" > notes.md
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.TAG }}
+          name: Pseudo Scaler 86 ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
           files: dist/*
           body_path: notes.md
-          # v1.2.3-test1 style tags are test builds
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          prerelease: ${{ env.PRE == 'true' }}
